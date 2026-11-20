@@ -13,6 +13,7 @@
     "SystemMapServletMixin",
     "VehicleAccessorMixin",
     "VehicleExtraDataAccessorMixin",
+    "VehicleMixin",
     "VehicleSchemaAccessorMixin"
   ],
   "client": [

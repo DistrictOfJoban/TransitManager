@@ -15,4 +15,7 @@ public interface VehicleExtraDataAccessorMixin {
 
     @Accessor("hasRidingEntityUpdate")
     void mtrtm$forceUpdate(boolean bl);
+
+    @Invoker("setStoppingPoint")
+    void mtrtm$setStoppingPoint(double distance);
 }
