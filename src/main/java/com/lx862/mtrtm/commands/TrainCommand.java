@@ -355,6 +355,8 @@ public class TrainCommand {
 
             context.getSource().sendSuccess(() -> Component.literal("===== " + title + " =====").withStyle(ChatFormatting.GREEN), false);
             context.getSource().sendSuccess(() -> Component.literal("Consists: (Hover Here)").setStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, consistConfigurationText.withStyle(ChatFormatting.GREEN)))), false);
+            Util.sendKeyValueFeedback(context, Component.literal("Depot/Siding: "), teleportToSavedRailText(depotNameText, siding));
+            Util.sendKeyValueFeedback(context, Component.literal("Departure: "), Component.literal(String.valueOf(targetVehicle.vehicle.getDepartureIndex())).withStyle(ChatFormatting.GREEN));
             Util.sendKeyValueFeedback(context, Component.literal("Rail Progress: "), Component.literal(String.format("%.1f", currentRailProgress) + "m").withStyle(ChatFormatting.GREEN));
             Util.sendKeyValueFeedback(context, Component.literal("Distance to stop: "), distanceToStopText);
             Util.sendKeyValueFeedback(context, Component.literal("Relative distance: "), Component.literal(Math.round(Util.getManhattenDistance(targetVehicle.positions[targetVehicle.closestCar], targetPosition)) + "m").withStyle(ChatFormatting.GREEN));
@@ -362,7 +364,6 @@ public class TrainCommand {
             if(targetVehicle.isManual && targetVehicle.isCurrentlyManual) {
                 Util.sendKeyValueFeedback(context, Component.literal("Switching to ATO in: "), manualTimeRemainingText);
             }
-            Util.sendKeyValueFeedback(context, Component.literal("Depot/Siding: "), teleportToSavedRailText(depotNameText, siding));
             Util.sendKeyValueFeedback(context, Component.literal("Running Route: "), routeNameText);
             Util.sendKeyValueFeedback(context, Component.literal("Schedule Deviation: "), getDeviationText(targetVehicle.vehicle));
             if(targetVehicle.speedKmh == 0 && targetVehicle.totalDwellTime > 0) {
