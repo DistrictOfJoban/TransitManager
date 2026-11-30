@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 import java.util.function.Predicate;
 
-@Mixin(VehicleExtraData.class)
+@Mixin(value = VehicleExtraData.class, remap = false)
 public interface VehicleExtraDataAccessorMixin {
     @Invoker("removeRidingEntitiesIf")
     void mtrtm$removeRidingEntitiesIf(Predicate<VehicleRidingEntity> predicate);

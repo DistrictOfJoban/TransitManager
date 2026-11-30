@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(Simulator.class)
+@Mixin(value = Simulator.class, remap = false)
 public class SimulatorMixin {
     @Inject(method = "tickUntilCaughtUp", at = @At("HEAD"), cancellable = true)
     public void mtrtm$freezeTsc(CallbackInfoReturnable<Integer> cir) {

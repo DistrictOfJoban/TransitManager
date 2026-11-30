@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(SystemMapServlet.class)
+@Mixin(value = SystemMapServlet.class, remap = false)
 public class SystemMapServletMixin {
     @Inject(method = "lambda$getClients$6", at = @At("HEAD"), cancellable = true)
     private static void mtrtm$hideTsmPlayer(Object2ObjectAVLTreeMap clients, Simulator simulator, Client client, CallbackInfo ci) {
